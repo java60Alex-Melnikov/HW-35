@@ -9,14 +9,8 @@ def ipV4AddressRe()->str:
     return r"{0}\.{0}\.{0}\.{0}".format(octet_pattern)
 
 def mobileIsraelNumberRe()->str:
-    # TODO
-    """returns regexp for mobile phone Israel number
-       +972- - Israel preffix (not mandatary)
-       Operator preffix 0 (only without +972-)
-       50,51, 52, 53, 54, 55, 56, 57,58, 59
-       optional dash
-       7 digits as follows
-       xxxxxxx
-       xxx-xx-xx
-       x-xx-xx-xx
-    """    
+    prefix = r"(?:\+972-|0)"
+    operator = r"5\d"
+    opt_dash = r"-?"
+    suffix = r"(?:\d{7}|\d{3}-\d{2}-\d{2}|\d-\d{2}-\d{2}-\d{2})"
+    return prefix + operator + opt_dash + suffix
